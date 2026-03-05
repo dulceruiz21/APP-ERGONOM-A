@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Evaluación REBA</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+        }
+        .contenedor {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 400px;
+            margin: auto;
+        }
+        select, button {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+        }
+        #resultado {
+            font-size: 20px;
+            text-align: center;
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Evaluación REBA</h1>
+
+<div class="contenedor">
+
+<label>Tronco</label>
+<select id="tronco">
+    <option value="1">0–20°</option>
+    <option value="2">20–60°</option>
+    <option value="3">>60°</option>
+</select>
+
+<label>Cuello</label>
+<select id="cuello">
+    <option value="1">0–10°</option>
+    <option value="2">10–20°</option>
+    <option value="3">>20°</option>
+</select>
+
+<label>Piernas</label>
+<select id="piernas">
+    <option value="1">Apoyo total</option>
+    <option value="2">Apoyo parcial</option>
+    <option value="3">Sin apoyo</option>
+</select>
+
+<label>Brazo superior</label>
+<select id="brazo">
+    <option value="1">0–20°</option>
+    <option value="2">20–45°</option>
+    <option value="3">>45°</option>
+</select>
+
+<label>Antebrazo</label>
+<select id="antebrazo">
+    <option value="1">0–60°</option>
+    <option value="2">>60°</option>
+</select>
+
+<label>Muñeca</label>
+<select id="muneca">
+    <option value="1">Neutra</option>
+    <option value="2">Flexión/Extensión</option>
+    <option value="3">Desviación</option>
+</select>
+
+<button onclick="calcular()">Calcular Puntaje</button>
+
+<div id="resultado"></div>
+
+</div>
+
+<script>
+function calcular() {
+
+    let total =
+        parseInt(document.getElementById("tronco").value) +
+        parseInt(document.getElementById("cuello").value) +
+        parseInt(document.getElementById("piernas").value) +
+        parseInt(document.getElementById("brazo").value) +
+        parseInt(document.getElementById("antebrazo").value) +
+        parseInt(document.getElementById("muneca").value);
+
+    let resultado = document.getElementById("resultado");
+
+    resultado.innerHTML = "Puntaje Total: " + total;
+
+    if (total <= 3) {
+        resultado.style.backgroundColor = "green";
+        resultado.style.color = "white";
+    } 
+    else if (total <= 7) {
+        resultado.style.backgroundColor = "yellow";
+        resultado.style.color = "black";
+    }
+    else if (total <= 10) {
+        resultado.style.backgroundColor = "orange";
+        resultado.style.color = "black";
+    }
+    else {
+        resultado.style.backgroundColor = "red";
+        resultado.style.color = "white";
+    }
+}
+</script>
+
+</body>
+</html>
